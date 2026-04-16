@@ -8,6 +8,7 @@ const state = {
 const elements = {
   form: document.getElementById("monitor-form"),
   monitorsBody: document.getElementById("monitors-body"),
+  statusOutput: document.getElementById("status-output"),
   eventsList: document.getElementById("events-list"),
   refreshMonitors: document.getElementById("refresh-monitors"),
   refreshDashboard: document.getElementById("refresh-dashboard"),
@@ -378,6 +379,7 @@ async function viewStatus(urlId) {
     const response = await request(`/status/${urlId}`);
     state.selectedStatus = response.data;
     renderSelectedStatus();
+    elements.statusOutput.textContent = JSON.stringify(response.data, null, 2);
   } catch (error) {
     alert(error.message);
   }
